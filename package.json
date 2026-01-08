@@ -4,7 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start:logs": "node services/logs-service/index.js",
+    "start:users": "node services/users-service/index.js",
+    "start:costs": "node services/costs-service/index.js",
+    "start:admin": "node services/admin-service/index.js"
   },
   "keywords": [],
   "author": "",
@@ -14,6 +18,7 @@
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
     "mongoose": "^9.1.1",
-    "pino": "^10.1.0"
+    "pino": "^10.1.0",
+    "pino-mongodb": "^5.0.0"
   }
 }
