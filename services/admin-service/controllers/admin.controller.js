@@ -5,7 +5,7 @@ exports.getAbout = async (req, res) => {
     const teamMembers = [
       {
         first_name: 'Roman',
-        last_name: 'Doe'
+        last_name: 'Pilnik'
       },
       {
         first_name: 'Tomer',
