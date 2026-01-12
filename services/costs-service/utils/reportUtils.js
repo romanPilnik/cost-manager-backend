@@ -1,7 +1,7 @@
 // Format costs data into the required report structure
 const formatReport = (userid, year, month, costsData) => {
   // Define all possible categories
-  const categories = ['food', 'health', 'housing', 'sports', 'education'];
+  const categories = ['food','education' ,'health', 'housing', 'sports'];
 
   // Group costs by category
   const groupedCosts = {};

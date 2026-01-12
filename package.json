@@ -4,7 +4,13 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:costs": "jest services/costs-service",
+    "test:users": "jest services/users-service",
+    "test:admin": "jest services/admin-service",
+    "test:logs": "jest services/logs-service",
     "start:logs": "node services/logs-service/index.js",
     "start:users": "node services/users-service/index.js",
     "start:costs": "node services/costs-service/index.js",
@@ -20,5 +26,11 @@
     "mongoose": "^9.1.1",
     "pino": "^10.1.0",
     "pino-mongodb": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "jest": "^30.2.0",
+    "mongodb-memory-server": "^11.0.1",
+    "supertest": "^7.2.2"
   }
 }

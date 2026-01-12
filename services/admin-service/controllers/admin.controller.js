@@ -6,6 +6,14 @@ exports.getAbout = async (req, res) => {
       {
         first_name: 'Roman',
         last_name: 'Doe'
+      },
+      {
+        first_name: 'Tomer',
+        last_name: 'Biton'
+      },
+      {
+        first_name: 'Ben',
+        last_name: 'Letai'
       }
     ];
 

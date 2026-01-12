@@ -1,17 +1,17 @@
 const pino = require('pino');
-const pinoMongoDB = require('pino-mongodb');
 require('dotenv').config();
 
-// Create a stream that writes to MongoDB
-const stream = pinoMongoDB.create({
-  uri: process.env.MONGODB_URI,
-  collection: 'logs'
-});
-
-// Create and configure the Pino logger instance
+// Create and configure the Pino logger instance with MongoDB transport
 const logger = pino({
-  level: 'info'
-}, stream);
+  level: 'info',
+  transport: {
+    target: 'pino-mongodb',
+    options: {
+      uri: process.env.MONGODB_URI,
+      collection: 'logs'
+    }
+  }
+});
 
 // Export the logger for use in all services
 module.exports = logger;
