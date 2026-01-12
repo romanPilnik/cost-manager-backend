@@ -1,0 +1,98 @@
+# Docker Compose configuration for Cost Manager Backend
+
+services:
+  # Logs Service
+  logs-service:
+    build: .
+    container_name: cost-manager-logs
+    command: npm run start:logs
+    ports:
+      - "3001:3001"
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - LOGS_PORT=3001
+      - USERS_PORT=3002
+      - COSTS_PORT=3003
+      - ADMIN_PORT=3004
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - cost-manager-network
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+  # Users Service
+  users-service:
+    build: .
+    container_name: cost-manager-users
+    command: npm run start:users
+    ports:
+      - "3002:3002"
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - LOGS_PORT=3001
+      - USERS_PORT=3002
+      - COSTS_PORT=3003
+      - ADMIN_PORT=3004
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - cost-manager-network
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      - logs-service
+
+  # Costs Service
+  costs-service:
+    build: .
+    container_name: cost-manager-costs
+    command: npm run start:costs
+    ports:
+      - "3003:3003"
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - LOGS_PORT=3001
+      - USERS_PORT=3002
+      - COSTS_PORT=3003
+      - ADMIN_PORT=3004
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - cost-manager-network
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      - logs-service
+      - users-service
+
+  # Admin Service
+  admin-service:
+    build: .
+    container_name: cost-manager-admin
+    command: npm run start:admin
+    ports:
+      - "3004:3004"
+    environment:
+      - MONGODB_URI=${MONGODB_URI}
+      - LOGS_PORT=3001
+      - USERS_PORT=3002
+      - COSTS_PORT=3003
+      - ADMIN_PORT=3004
+      - NODE_ENV=production
+    restart: unless-stopped
+    networks:
+      - cost-manager-network
+    volumes:
+      - .:/app
+      - /app/node_modules
+    depends_on:
+      - logs-service
+
+# Network configuration
+networks:
+  cost-manager-network:
+    driver: bridge
